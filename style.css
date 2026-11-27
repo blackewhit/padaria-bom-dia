@@ -164,6 +164,24 @@
     .rodape { display: flex; justify-content: space-between; gap: 12px; padding: 22px max(20px, calc((100% - 1120px) / 2)); background: #4A2E23; color: #FFF8EE; font-size: 14px; }
     .rodape a { color: #F3CB77; }
     .nota-precos { margin: 4px 0 0; color: #76513C; font-size: 14px; }
+    .secao-avaliacao { max-width: 720px; margin: 56px auto; }
+    .secao-avaliacao .titulo-secao { margin-bottom: 18px; }
+    .secao-avaliacao .titulo-secao p { color: var(--marrom-suave); }
+    .formulario-avaliacao { display: grid; gap: 10px; padding: clamp(18px, 4vw, 28px); border: 1px solid var(--borda-quente); border-radius: 16px; background: var(--superficie); box-shadow: 0 8px 24px rgb(74 46 35 / 6%); }
+    .formulario-avaliacao > label, .seletor-estrelas legend { font-weight: 700; }
+    .formulario-avaliacao label span, .aviso-avaliacao { color: var(--marrom-suave); font-size: 13px; }
+    .formulario-avaliacao input[type="text"], .formulario-avaliacao textarea { box-sizing: border-box; width: 100%; padding: 11px 12px; border: 1px solid var(--borda-quente); border-radius: 8px; background: #fff; color: var(--marrom-cafe); font: inherit; }
+    .formulario-avaliacao textarea { resize: vertical; }
+    .seletor-estrelas { margin: 4px 0; padding: 0; border: 0; }
+    .estrelas { display: flex; flex-direction: row-reverse; justify-content: flex-end; width: fit-content; margin-top: 5px; }
+    .estrelas input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    .estrelas label { padding: 0 3px; color: #C9BDAA; font-size: 36px; line-height: 1.2; cursor: pointer; transition: color .15s ease; }
+    .estrelas label:hover, .estrelas label:hover ~ label, .estrelas input:checked ~ label { color: #D5A34A; }
+    .estrelas input:focus-visible + label { outline: 3px solid var(--dourado-suave); outline-offset: 2px; border-radius: 4px; }
+    .botao-enviar-avaliacao { justify-self: start; padding: 11px 17px; border: 0; border-radius: 7px; background: #4F7A45; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    .botao-enviar-avaliacao:hover { background: #3E6337; }
+    .aviso-avaliacao { margin: 0; }
+    .aviso-anonimo { margin: 0 0 4px; color: var(--marrom-suave); font-size: 14px; }
     .preco-produto { margin: -8px 14px 14px; color: #8A4B2D; font-size: 15px; font-weight: 800; }
     .total-carrinho { margin: 14px 0; padding-top: 12px; border-top: 1px solid #E7D7C3; font-size: 18px; font-weight: 800; }
     .linha-carrinho > span { display: grid; gap: 2px; }

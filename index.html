@@ -13,6 +13,7 @@
             <h1>Padaria Bom Dia</h1>
             <nav class="navegacao-topo" aria-label="Navegação principal">
                 <a href="#produtos">Produtos</a>
+                <a href="#avaliacao">Avalie</a>
                 <a href="#contato">Contato</a>
             </nav>
             <button class="abrir-carrinho" type="button" aria-controls="painel-carrinho" aria-expanded="false" onclick="alternarCarrinho()">🛒 Carrinho <span id="quantidade-carrinho">0</span></button>
@@ -74,6 +75,30 @@
             <button class="botao-compra" type="button" onclick="adicionarAoCarrinho('Pão de colmeia')">Adicionar ao carrinho</button>
         </article>
     </section>
+            </section>
+            <section class="secao-avaliacao" id="avaliacao" aria-labelledby="titulo-avaliacao">
+                <div class="titulo-secao">
+                    <span class="chamada">Sua opinião importa</span>
+                    <h2 id="titulo-avaliacao">Avalie sua experiência</h2>
+                    <p>Conte como foi sua experiência com a Padaria Bom Dia.</p>
+                </div>
+                <form class="formulario-avaliacao" onsubmit="enviarAvaliacao(event)">
+                    <p class="aviso-anonimo">Não pedimos seu nome. Ao enviar pelo WhatsApp, seu número ficará visível para a padaria.</p>
+                    <fieldset class="seletor-estrelas">
+                        <legend>Sua nota</legend>
+                        <div class="estrelas" role="radiogroup" aria-label="Escolha de uma a cinco estrelas">
+                            <input type="radio" id="estrela-5" name="nota" value="5" required><label for="estrela-5" aria-label="5 estrelas">★</label>
+                            <input type="radio" id="estrela-4" name="nota" value="4"><label for="estrela-4" aria-label="4 estrelas">★</label>
+                            <input type="radio" id="estrela-3" name="nota" value="3"><label for="estrela-3" aria-label="3 estrelas">★</label>
+                            <input type="radio" id="estrela-2" name="nota" value="2"><label for="estrela-2" aria-label="2 estrelas">★</label>
+                            <input type="radio" id="estrela-1" name="nota" value="1"><label for="estrela-1" aria-label="1 estrela">★</label>
+                        </div>
+                    </fieldset>
+                    <label for="texto-avaliacao">Seu feedback</label>
+                    <textarea id="texto-avaliacao" name="feedback" rows="4" maxlength="500" placeholder="O que você achou dos nossos produtos e atendimento?" required></textarea>
+                    <button class="botao-enviar-avaliacao" type="submit">Enviar avaliação pelo Gmail</button>
+                    <p class="aviso-avaliacao" id="aviso-avaliacao" aria-live="polite">Sua avaliação será aberta como rascunho no Gmail. O endereço da sua conta poderá identificar você.</p>
+                </form>
             </section>
         </main>
         <footer class="rodape" id="contato">
@@ -153,6 +178,18 @@
             const total = produtos.reduce((soma, [nome, quantidade]) => soma + (precosProdutos[nome.toLocaleLowerCase('pt-BR')]?.valor || 0) * quantidade, 0);
             const mensagem = `Olá! Gostaria de fazer este pedido:\n${itens}\nTotal estimado: ${formatarMoeda(total)}`;
             window.open(`https://wa.me/5589994726990?text=${encodeURIComponent(mensagem)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function enviarAvaliacao(event) {
+            event.preventDefault();
+            const formulario = event.currentTarget;
+            const dados = new FormData(formulario);
+            const nota = dados.get('nota');
+            const feedback = dados.get('feedback').trim();
+            const assunto = 'Avaliação anônima - Padaria Bom Dia';
+            const mensagem = `Olá! Gostaria de deixar uma avaliação para a Padaria Bom Dia.\nNota: ${'★'.repeat(Number(nota))} (${nota}/5)\nFeedback: ${feedback}`;
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('leonardo.batista@aluno.edu.pi.gov.br')}&su=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`;
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
         }
 
         function alternarCarrinho(abrir) {
